@@ -32,15 +32,38 @@
 -- ============================================================
 -- Step 1: Create the database
 -- ============================================================
-
+DROP DATABASE IF EXISTS movies_db;
+CREATE DATABASE movies_db;
+\c movies_db
 
 
 -- ============================================================
 -- Step 2: Create the table
 -- ============================================================
 
-
+CREATE TABLE movies (
+    movie_id        SERIAL          PRIMARY KEY,
+    title           VARCHAR(255)    NOT NULL UNIQUE,
+    director        VARCHAR(255)    NOT NULL,
+    genre           VARCHAR(100)    NOT NULL,
+    year            INT             NOT NULL,
+    runtime_minutes INT             NOT NULL,
+    rating          NUMERIC(3,1)    DEFAULT 0.0
+);
 
 -- ============================================================
 -- Step 3: Insert seed data (at least 8 rows)
 -- ============================================================
+
+
+INSERT INTO movies (title, director, genre, year, runtime_minutes, rating) VALUES
+    ('The Godfather',          'Francis Ford Coppola', 'crime',   1972, 175, 9.2),
+    ('Inception',              'Christopher Nolan',    'sci-fi',  2010, 148, 8.8),
+    ('Parasite',               'Bong Joon-ho',         'thriller',2019, 132, 8.6),
+    ('The Dark Knight',        'Christopher Nolan',    'action',  2008, 152, 9.0),
+    ('Spirited Away',          'Hayao Miyazaki',        'fantasy', 2001, 125, 8.6),
+    ('Pulp Fiction',           'Quentin Tarantino',    'crime',   1994, 154, 8.9),
+    ('The Shawshank Redemption','Frank Darabont',      'drama',   1994, 142, 9.3),
+    ('Get Out',                'Jordan Peele',         'horror',  2017, 104, 7.7),
+    ('Mad Max: Fury Road',     'George Miller',        'action',  2015, 120, 8.1),
+    ('Everything Everywhere All at Once', 'Daniel Kwan', 'sci-fi', 2022, 139, 8.0);
